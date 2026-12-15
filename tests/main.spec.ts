@@ -12,6 +12,9 @@ for (const { name, url } of pages) {
     const device = testInfo.project.name;
     const response = await page.goto(url);
     expect(response?.ok()).toBeTruthy();
+    // Wait for the loading message on the home page to go away
+    await page.waitForLoadState("networkidle");
+    await expect(page.getByText("Checking your session")).toBeHidden({ timeout: 30_000 });
 
     // Full-page screenshot, one folder per device
     await page.screenshot({ path: `screenshots/${device}/${name}.png`, fullPage: true, scale: "css" });
